@@ -28,17 +28,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const site = await getCurrentSite();
   const { data } = await supabase
     .from('businesses')
-    .select('name_zh, name, display_name_zh, display_name, description_zh, short_desc_zh, logo_url, cover_image_url')
+    // Only columns that exist: asking for a missing one (name_zh, logo_url…)
+    // makes the whole query fail, and every business tab read "Not Found".
+    .select('id, display_name_zh, display_name, short_desc_zh, short_desc_en')
     .eq('slug', slug).eq('site_id', site.id).single();
 
   const biz = data as AnyRow | null;
   if (!biz) return { title: 'Not Found' };
   const name = pickBusinessDisplayName(biz, '');
-  const desc = biz.short_desc_zh || biz.description_zh || '';
+  const desc = biz.short_desc_zh || biz.short_desc_en || '';
+  // Photos live in business_media; share the cover (or first photo) when there is one.
+  const { data: media } = await supabase
+    .from('business_media')
+    .select('url')
+    .eq('business_id', biz.id).eq('media_type', 'image')
+    .order('is_cover', { ascending: false }).order('sort_order', { ascending: true })
+    .limit(1);
+  const cover = (media as AnyRow[] | null)?.[0]?.url as string | undefined;
   return {
     title: `${name} · Baam`,
     description: desc.slice(0, 160),
-    openGraph: { title: `${name} · Baam`, description: desc.slice(0, 160), images: biz.cover_image_url ? [biz.cover_image_url] : biz.logo_url ? [biz.logo_url] : [] },
+    openGraph: { title: `${name} · Baam`, description: desc.slice(0, 160), images: cover ? [cover] : [] },
   };
 }
 

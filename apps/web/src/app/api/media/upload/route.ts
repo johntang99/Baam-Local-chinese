@@ -42,6 +42,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // iPhone photos are often HEIC. Only Safari can display them, so a HEIC
+    // cover shows as a blank image to most visitors. Refuse it with a clear fix.
+    if (/image\/hei[cf]/i.test(file.type) || /\.hei[cf]$/i.test(file.name)) {
+      return NextResponse.json(
+        { message: 'HEIC 格式（iPhone 照片）在大多数浏览器里无法显示。请先转成 JPG 再上传：在 iPhone「设置 → 相机 → 格式」选「兼容性最佳」，或在 Mac 上用「预览」导出为 JPEG。' },
+        { status: 400 }
+      );
+    }
+
     const folder =
       typeof folderInput === 'string' ? sanitizeFolder(folderInput) : 'general';
     if (!folder) {
