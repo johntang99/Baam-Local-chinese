@@ -135,8 +135,6 @@ export default async function NewsDetailPage({ params }: Props) {
                   <span>{article.source_name}</span>
                 </>
               )}
-              <span style={{ opacity: 0.4 }}>·</span>
-              <span>{article.view_count || 0} 浏览</span>
             </div>
           </div>
         </div>
@@ -179,8 +177,6 @@ export default async function NewsDetailPage({ params }: Props) {
                   <span>{article.source_name}</span>
                 </>
               )}
-              <span style={{ opacity: 0.4 }}>·</span>
-              <span>{article.view_count || 0} 浏览</span>
             </div>
           </div>
         </div>
@@ -466,10 +462,6 @@ export default async function NewsDetailPage({ params }: Props) {
                       </span>
                     </div>
                   )}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
-                    <span style={{ color: 'var(--ed-ink-muted)' }}>浏览</span>
-                    <span style={{ color: 'var(--ed-ink-soft)', fontWeight: 500 }}>{article.view_count || 0}</span>
-                  </div>
                   {article.source_name && (
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
                       <span style={{ color: 'var(--ed-ink-muted)' }}>来源</span>

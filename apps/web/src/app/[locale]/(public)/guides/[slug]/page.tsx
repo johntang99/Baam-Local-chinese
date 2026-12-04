@@ -227,7 +227,6 @@ export default async function GuideDetailPage({ params }: Props) {
                 <time>{new Date(article.published_at).toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
               )}
               <span>约 {Math.max(3, Math.ceil(String(body || '').length / 700))} 分钟阅读</span>
-              <span>{article.view_count || 0} 浏览</span>
             </div>
           </div>
         </div>
@@ -263,7 +262,6 @@ export default async function GuideDetailPage({ params }: Props) {
                 <time>{new Date(article.published_at).toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
               )}
               <span>约 {Math.max(3, Math.ceil(String(body || '').length / 700))} 分钟阅读</span>
-              <span>{article.view_count || 0} 浏览</span>
             </div>
           </div>
         </div>
@@ -597,10 +595,6 @@ export default async function GuideDetailPage({ params }: Props) {
                       <span style={{ color: 'var(--ed-ink-soft)', fontWeight: 500 }}>{new Date(article.published_at).toLocaleDateString('zh-CN')}</span>
                     </div>
                   )}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
-                    <span style={{ color: 'var(--ed-ink-muted)' }}>浏览</span>
-                    <span style={{ color: 'var(--ed-ink-soft)', fontWeight: 500 }}>{article.view_count || 0}</span>
-                  </div>
                 </div>
               </div>
 
